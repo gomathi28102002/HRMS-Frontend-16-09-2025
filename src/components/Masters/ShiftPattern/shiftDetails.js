@@ -1,0 +1,518 @@
+import React, { useState, useEffect, useMemo, useCallback } from "react";
+import {
+  Grid,
+  Button,
+  Typography,
+  Box,
+  IconButton,
+  AppBar,
+  Toolbar,
+} from "@mui/material";
+import { AgGridReact } from "ag-grid-react";
+import "ag-grid-community/styles/ag-grid.css";
+import "ag-grid-community/styles/ag-theme-alpine.css";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DoneOutlineIcon from "@mui/icons-material/DoneOutline";
+import { toast } from 'react-toastify';
+import { postRequest } from "../../../serverconfiguration/requestcomp";
+import { ServerConfig } from "../../../serverconfiguration/serverconfig";
+import { REPORTS, SAVE } from "../../../serverconfiguration/controllers";
+import Sidenav from "../../Home Page/Sidenav";
+import Navbar from "../../Home Page/Navbar";
+
+const ShiftDetails = () => {
+  const [shiftDetailsList, setShiftDetailsList] = useState([]);
+  const [originalData, setOriginalData] = useState([]);
+  const [modifiedRows, setModifiedRows] = useState({});
+  const [companyId, setCompanyId] = useState(null);
+  const [branchId, setBranchId] = useState(null);
+  const [existingShiftCodes, setExistingShiftCodes] = useState(new Set());
+
+  const fetchCompanyAndBranch = useCallback(async () => {
+    const isLoggedin = sessionStorage.getItem("user");
+
+    try {
+      const loggedBranchData = await postRequest(ServerConfig.url, REPORTS, {
+        query: `SELECT * FROM paym_Branch WHERE Branch_User_Id = '${isLoggedin}'`,
+      });
+
+      if (loggedBranchData.data && loggedBranchData.data.length > 0) {
+        const branch = loggedBranchData.data[0];
+        setBranchId(branch.pn_BranchID);
+        setCompanyId(branch.pn_CompanyID);
+      }
+    } catch (error) {
+      console.error("Error fetching company and branch data:", error);
+    }
+  }, []);
+
+  const fetchShiftDetails = useCallback(async () => {
+    if (companyId && branchId) {
+      try {
+        const response = await postRequest(ServerConfig.url, REPORTS, {
+          query: `
+          SELECT [pn_CompanyID]
+                ,[pn_branchid]
+                ,[pn_ShiftID]
+                ,[shift_code]
+                ,[start_time]
+                ,[break_time_out]
+                ,[break_time_in]
+                ,[end_time]
+                ,[shift_indicator]
+                ,[Shift_Type]
+          FROM [dbo].[paym_Shift]
+          WHERE pn_companyid = ${companyId} AND pn_branchid = ${branchId}
+        `,
+        });
+
+        if (response.data && response.data.length > 0) {
+          const formattedData = response.data.map(item => ({
+            ...item,
+            start_time: formatTimeForDisplay(item.start_time),
+            break_time_out: formatTimeForDisplay(item.break_time_out),
+            break_time_in: formatTimeForDisplay(item.break_time_in),
+            end_time: formatTimeForDisplay(item.end_time),
+          }));
+          
+          setShiftDetailsList(formattedData);
+          setOriginalData(JSON.parse(JSON.stringify(formattedData)));
+          const codes = new Set(response.data.map((shift) => shift.shift_code));
+          setExistingShiftCodes(codes);
+        } else {
+          setShiftDetailsList([]);
+          setOriginalData([]);
+        }
+      } catch (error) {
+        console.error("Error fetching shift details:", error);
+      }
+    }
+  }, [companyId, branchId]);
+
+  useEffect(() => {
+    fetchCompanyAndBranch();
+  }, [fetchCompanyAndBranch]);
+
+  useEffect(() => {
+    if (companyId && branchId) {
+      fetchShiftDetails();
+    }
+  }, [companyId, branchId, fetchShiftDetails]);
+
+  const formatTimeForDisplay = (time) => {
+    if (!time) return "";
+    
+    // Handle both Date objects and string time formats
+    if (time instanceof Date) {
+      return time.toTimeString().slice(0, 5);
+    }
+    
+    if (typeof time === 'string') {
+      // If it's already in HH:mm format
+      if (time.match(/^\d{2}:\d{2}$/)) {
+        return time;
+      }
+      
+      // If it's in HH:mm:ss format
+      if (time.match(/^\d{2}:\d{2}:\d{2}$/)) {
+        return time.slice(0, 5);
+      }
+      
+      // If it's a time string from database
+      const date = new Date(`2000-01-01T${time}`);
+      if (!isNaN(date.getTime())) {
+        return date.toTimeString().slice(0, 5);
+      }
+    }
+    
+    return time;
+  };
+
+  const formatTimeForDatabase = (time) => {
+    if (!time) return null;
+    
+    // Ensure time is in HH:mm format
+    if (time.match(/^\d{2}:\d{2}$/)) {
+      return `${time}:00`;
+    }
+    
+    return time;
+  };
+
+  const determineShiftType = (start_time, end_time) => {
+    if (!start_time || !end_time) return "General";
+
+    try {
+      const start = new Date(`2000-01-01T${formatTimeForDatabase(start_time)}`);
+      const end = new Date(`2000-01-01T${formatTimeForDatabase(end_time)}`);
+      
+      if (isNaN(start.getTime()) || isNaN(end.getTime())) return "General";
+      
+      return start > end ? "Next Day" : "General";
+    } catch (error) {
+      return "General";
+    }
+  };
+
+  const isRowModified = useCallback((rowData) => {
+    if (rowData.isNew) return false;
+    
+    const originalRow = originalData.find(
+      (item) => item.pn_ShiftID === rowData.pn_ShiftID
+    );
+    
+    if (!originalRow) return false;
+    
+    return (
+      String(originalRow.shift_code) !== String(rowData.shift_code) ||
+      String(originalRow.start_time) !== String(rowData.start_time) ||
+      String(originalRow.break_time_out) !== String(rowData.break_time_out) ||
+      String(originalRow.break_time_in) !== String(rowData.break_time_in) ||
+      String(originalRow.end_time) !== String(rowData.end_time) ||
+      String(originalRow.shift_indicator) !== String(rowData.shift_indicator)
+    );
+  }, [originalData]);
+
+  const handleCellValueChanged = useCallback((params) => {
+    const rowData = params.data;
+    
+    // Auto-calculate Shift Type when start_time or end_time changes
+    if (params.colDef.field === 'start_time' || params.colDef.field === 'end_time') {
+      rowData.Shift_Type = determineShiftType(rowData.start_time, rowData.end_time);
+    }
+    
+    if (!rowData.isNew) {
+      const modified = isRowModified(rowData);
+      setModifiedRows(prev => ({
+        ...prev,
+        [rowData.pn_ShiftID]: modified
+      }));
+    }
+    
+    params.api.refreshCells({ rowNodes: [params.node], force: true });
+  }, [isRowModified]);
+
+  const handleAddShift = () => {
+    const lastShift = shiftDetailsList[shiftDetailsList.length - 1];
+
+    // Check if the last row exists and if required fields are filled
+    if (
+      lastShift &&
+      (!lastShift.shift_code || !lastShift.start_time || !lastShift.shift_indicator)
+    ) {
+      toast.dismiss();
+      toast.warning("Please fill all required fields in the current row before adding a new one.", {
+        position: "top-center",
+        autoClose: 1000,
+      });
+      return;
+    }
+
+    // Create a new row with default values
+    const newShift = {
+      shift_code: "",
+      start_time: "",
+      break_time_out: "",
+      break_time_in: "",
+      end_time: "",
+      shift_indicator: "",
+      Shift_Type: "General",
+      isNew: true,
+    };
+
+    // Add the new row to the shift details list
+    setShiftDetailsList((prev) => [...prev, newShift]);
+  };
+
+  const validateFields = (shiftDetails) => {
+    const { shift_code, start_time, shift_indicator } = shiftDetails;
+    if (!shift_code || !start_time || !shift_indicator) {
+      toast.dismiss();
+      toast.error("Shift Code, Start Time and Shift Indicator are required.", {
+        position: "top-center",
+        autoClose: 1000,
+      });
+      return false;
+    }
+    
+    if (existingShiftCodes.has(shift_code)) {
+      toast.dismiss();
+      toast.error("Shift Code already exists. Please use a unique code.", {
+        position: "top-center",
+        autoClose: 1000,
+      });
+      return false;
+    }
+    
+    return true;
+  };
+
+  const handleSaveAll = async () => {
+    try {
+      toast.dismiss();
+      const newRows = shiftDetailsList.filter(row => row.isNew);
+      if (newRows.length === 0) {
+        toast.error("No new data to save", { position: "top-center", autoClose: 1000 });
+        return;
+      }
+
+      for (const row of newRows) {
+        if (!validateFields(row)) {
+          return;
+        }
+      }
+
+      const queries = newRows.map(row => {
+        const shiftType = determineShiftType(row.start_time, row.end_time);
+        return `INSERT INTO [dbo].[paym_Shift]
+                ([pn_CompanyID], [pn_branchid], [shift_code], [start_time], 
+                 [break_time_out], [break_time_in], [end_time], [shift_indicator], [Shift_Type])
+                VALUES
+                (${companyId}, ${branchId}, '${row.shift_code}', 
+                 '${formatTimeForDatabase(row.start_time)}', 
+                 '${formatTimeForDatabase(row.break_time_out)}', 
+                 '${formatTimeForDatabase(row.break_time_in)}', 
+                 '${formatTimeForDatabase(row.end_time)}', 
+                 '${row.shift_indicator}', '${shiftType}')`;
+      });
+
+      await Promise.all(queries.map(query => 
+        postRequest(ServerConfig.url, SAVE, { query })
+      ));
+
+      toast.success("Shift details saved successfully", { position: "top-center", autoClose: 1000 });
+      fetchShiftDetails();
+    } catch (error) {
+      toast.error("Failed to save shift details", { position: "top-center", autoClose: 1000 });
+    }
+  };
+
+  const handleUpdateShift = async (rowData) => {
+    try {
+      toast.dismiss();
+      if (!rowData.shift_code || !rowData.start_time || !rowData.shift_indicator) {
+        toast.error("Shift Code, Start Time and Shift Indicator are required.", {
+          position: "top-center",
+          autoClose: 1000,
+        });
+        return;
+      }
+
+      const shiftType = determineShiftType(rowData.start_time, rowData.end_time);
+      const query = `UPDATE [dbo].[paym_Shift]
+                    SET 
+                      start_time = '${formatTimeForDatabase(rowData.start_time)}',
+                      break_time_out = '${formatTimeForDatabase(rowData.break_time_out)}',
+                      break_time_in = '${formatTimeForDatabase(rowData.break_time_in)}',
+                      end_time = '${formatTimeForDatabase(rowData.end_time)}',
+                      shift_indicator = '${rowData.shift_indicator}',
+                      Shift_Type = '${shiftType}'
+                    WHERE 
+                      pn_companyid = ${companyId} AND 
+                      pn_branchid = ${branchId} AND 
+                      shift_code = '${rowData.shift_code}'`;
+      
+      await postRequest(ServerConfig.url, SAVE, { query });
+      
+      setModifiedRows(prev => {
+        const newModified = {...prev};
+        delete newModified[rowData.pn_ShiftID];
+        return newModified;
+      });
+      
+      toast.success("Shift details updated successfully", { position: "top-center", autoClose: 1000 });
+      fetchShiftDetails();
+    } catch (error) {
+      toast.error("Failed to update shift details", { position: "top-center", autoClose: 1000 });
+    }
+  };
+
+  const handleDeleteShift = (rowData) => {
+    toast.dismiss();
+
+    toast.info(
+      <div style={{ textAlign: 'center' }}>
+        Are you sure you want to delete this shift?
+        <div style={{ marginTop: '10px', display: 'flex', justifyContent: 'center', gap: '8px' }}>
+          <Button 
+            variant="contained" 
+            size="small"
+            color="error"
+            onClick={async () => {
+              toast.dismiss();
+              await executeDelete(rowData);
+            }}
+            style={{ minWidth: '80px' }}
+          >
+            Delete
+          </Button>
+          <Button 
+            variant="outlined" 
+            size="small"
+            onClick={() => toast.dismiss()}
+            style={{ minWidth: '80px' }}
+          >
+            Cancel
+          </Button>
+        </div>
+      </div>,
+      {
+        position: "top-center",
+        autoClose: false,
+        closeOnClick: false,
+        draggable: false,
+        toastId: "delete-confirmation",
+      }
+    );
+  };
+
+  const executeDelete = async (rowData) => {
+    try {
+      const query = `DELETE FROM [dbo].[paym_Shift]
+                     WHERE pn_companyid = ${companyId} 
+                     AND pn_branchid = ${branchId} 
+                     AND shift_code = '${rowData.shift_code}'`;
+      
+      await postRequest(ServerConfig.url, SAVE, { query });
+
+      toast.error("Shift details deleted successfully", {
+        position: "top-center",
+        autoClose: 1000,
+      });
+
+      fetchShiftDetails();
+    } catch (error) {
+      toast.error("Failed to delete shift details", {
+        position: "top-center",
+        autoClose: 1000,
+      });
+    }
+  };
+
+  const columnDefs = useMemo(() => [
+    { 
+      headerName: "SHIFT CODE", 
+      field: "shift_code", 
+      editable: true,
+      minWidth: 120
+    },
+    { 
+      headerName: "START TIME", 
+      field: "start_time", 
+      editable: true,
+      minWidth: 120
+    },
+    { 
+      headerName: "BREAK (OUT)", 
+      field: "break_time_out", 
+      editable: true,
+      minWidth: 120
+    },
+    { 
+      headerName: "BREAK (IN)", 
+      field: "break_time_in", 
+      editable: true,
+      minWidth: 120
+    },
+    { 
+      headerName: "END TIME", 
+      field: "end_time", 
+      editable: true,
+      minWidth: 120
+    },
+    { 
+      headerName: "SHIFT INDICATOR", 
+      field: "shift_indicator", 
+      editable: true,
+      minWidth: 150
+    },
+    {
+      headerName: "SHIFT TYPE",
+      field: "Shift_Type",
+      valueGetter: (params) => determineShiftType(params.data.start_time, params.data.end_time),
+      minWidth: 120
+    },
+    {
+      headerName: "ACTIONS",
+      width: 150,
+      cellRenderer: (params) => (
+        <div>
+          <IconButton
+            onClick={() => handleUpdateShift(params.data)}
+            color="success"
+            disabled={params.data.isNew ? false : !modifiedRows[params.data.pn_ShiftID]}
+          >
+            <DoneOutlineIcon />
+          </IconButton>
+          <IconButton
+            color="error"
+            onClick={() => handleDeleteShift(params.data)}
+            aria-label="delete"
+          >
+            <DeleteOutlineIcon />
+          </IconButton>
+        </div>
+      ),
+    }
+  ], [modifiedRows, handleUpdateShift, handleDeleteShift]);
+
+  return (
+    <Grid container style={{ backgroundColor: '#f5f5f5' }}>
+      <Navbar />
+      <Grid item xs={12} sx={{ display: "flex" }}>
+        <Sidenav />
+        <Grid
+          item xs={12} sm={12} md={12} lg={11} sx={{ padding: { xs: "20px", sm: "40px" }, overflowY: "auto", margin: '0 auto' }}
+        >
+          <AppBar position="static" sx={{ width: '100%', marginTop: "70px", minHeight: "60px" }}>
+            <Toolbar sx={{ justifyContent: 'left', height: '100%' }}>
+              <Typography
+                variant="h5"
+                gutterBottom
+                sx={{ textAlign: 'left', fontWeight: 'bold', color: 'white', lineHeight: '60px' }}
+              >
+                SHIFT DETAILS
+              </Typography>
+            </Toolbar>
+          </AppBar>
+
+          <div
+            className="ag-theme-alpine"
+            style={{ height: 400, width: "100%" }}
+          >
+            <AgGridReact
+              rowData={shiftDetailsList}
+              columnDefs={columnDefs}
+              defaultColDef={{
+                flex: 1,
+                minWidth: 100,
+                resizable: true,
+              }}
+              onCellValueChanged={handleCellValueChanged}
+              animateRows={true}
+              pagination={true}
+              paginationPageSize={10}
+              getRowStyle={params => ({
+                backgroundColor: params.node.rowIndex % 2 === 0 ? '#cde3f2' : '#ffffff'
+              })}
+            />
+          </div>
+          <Box mt={2} display="flex" justifyContent="flex-end">
+            <Button variant="contained" onClick={handleAddShift} sx={{ mr: 1 }}>
+              Add Shift
+            </Button>
+            <Button
+              variant="contained"
+              color="primary"
+              onClick={handleSaveAll}
+            >
+              Save All
+            </Button>
+          </Box>
+        </Grid>
+      </Grid>
+    </Grid>
+  );
+};
+
+export default ShiftDetails;
