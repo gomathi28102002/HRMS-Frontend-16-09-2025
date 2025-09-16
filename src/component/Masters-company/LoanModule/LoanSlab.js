@@ -531,6 +531,7 @@ const CTCSlabTable = () => {
                       columns={columns}
                       processRowUpdate={handleProcessRowUpdate}
                       editMode="cell"
+                        getRowHeight={() => 33}
                       getRowClassName={(params) =>
                         params.indexRelativeToCurrentPage % 2 === 0 ? 'even-row' : 'odd-row'
                       }

@@ -567,6 +567,8 @@ const handleSave = async () => {
                     rowData={gridData}
                     columnDefs={columnDefs}
                     domLayout="autoHeight"
+                                  getRowHeight={() => 33}
+
                     onCellValueChanged={onCellValueChanged}
                     getRowStyle={params => {
                         // Alternate row colors

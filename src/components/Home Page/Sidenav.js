@@ -43,6 +43,7 @@ import { Icon } from "@material-ui/core";
 import desig from "../../images/paym-desiganation-icon.png"
 import Groups3Icon from '@mui/icons-material/Groups3';
 import '../../App.css'
+
 const drawerWidth = 230;
 
 const openedMixin = (theme) => ({
@@ -114,8 +115,11 @@ export default function Sidenav() {
     setOpenAttendance(!openAttendance);
   };
   const [isHovered, setIsHovered] = useState(false);
+  const [showPayslip, setShowPayslip] = useState(false);
 
-
+const handlePayslipClick = () => {
+    setShowPayslip(!showPayslip);
+  };
   const handleNavigation = (route) => {
     setActiveRoute(route); // Set the active route
     // navigate(route);
@@ -1075,51 +1079,155 @@ export default function Sidenav() {
                 <span style={{ color: "black", marginRight: "auto" }}>Reimburesment </span>
               </NavLink>
             </ListItem>
-              <ListItem disablePadding sx={{ display: "block" }}>
-              <NavLink
-                to="/Reports"
-                className={({ isActive, isPending }) =>
-                  isPending ? "pending" : isActive ? "active" : ""
-                }
-                style={({ isActive }) => ({
-                  display: "flex",
-                  alignItems: "center",
-                  textDecoration: "none",
-                  backgroundColor: isActive ? "#d0f0c0" : "transparent",
-                  // borderLeft: isActive ? "4px solid #90ee90" : "none",
-                  padding: "8px 20px",
-                  color: "black", // Default text color
-                  transition: "color 0.3s ease",
-                })}
-                onMouseEnter={(e) => {
-                  const target = e.currentTarget;
-                  target.style.color = "#0077d4"; // Change text color on hover
-                  const icon = target.querySelector('svg');
-                  const textSpan = target.querySelector('span');
+               <ListItem disablePadding sx={{ display: "block" }}>
+      <div
+        onClick={handlePayslipClick}
+        style={{
+          display: "flex",
+          alignItems: "center",
+          textDecoration: "none",
+          backgroundColor: showPayslip ? "#f0f8ff" : "transparent",
+          padding: "8px 20px",
+          color: "black",
+          cursor: "pointer",
+          transition: "all 0.3s ease",
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.color = '#0077d4';
+          e.currentTarget.style.backgroundColor = '#f0f8ff';
+          const icon = e.currentTarget.querySelector('svg:first-of-type');
+          if (icon) icon.style.color = '#0077d4';
+          const text = e.currentTarget.querySelector('span');
+          if (text) text.style.color = '#0077d4';
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.color = showPayslip ? '#0077d4' : 'black';
+          e.currentTarget.style.backgroundColor = showPayslip ? '#f0f8ff' : 'transparent';
+          const icon = e.currentTarget.querySelector('svg:first-of-type');
+          if (icon) icon.style.color = showPayslip ? '#0077d4' : 'black';
+          const text = e.currentTarget.querySelector('span');
+          if (text) text.style.color = showPayslip ? '#0077d4' : 'black';
+        }}
+        aria-expanded={showPayslip}
+        aria-haspopup="menu"
+        aria-controls="payslip-dropdown-menu"
+      >
+        <PaidIcon
+          style={{
+            color: showPayslip ? "#0077d4" : "black",
+            marginRight: "20px",
+          }}
+        />
+        <span style={{ 
+          color: showPayslip ? "#0077d4" : "black", 
+          marginRight: "auto" 
+        }}>
+          Payslip
+        </span>
+        {showPayslip ? (
+          <ExpandLessIcon style={{ color: "#0077d4", marginLeft: "10px" }} />
+        ) : (
+          <ExpandMoreIcon style={{ color: "black", marginLeft: "10px" }} />
+        )}
+      </div>
 
-                  if (icon) icon.style.color = "#0077d4"; // Change icon color on hover
-                  if (textSpan) textSpan.style.color = "#0077d4"; // Change text color on hover
-                }}
-                onMouseLeave={(e) => {
-                  const target = e.currentTarget;
-                  target.style.color = "black"; // Revert text color
-                  const icon = target.querySelector('svg');
-                  const textSpan = target.querySelector('span');
+{showPayslip && (
+  <div 
+    id="payslip-dropdown-menu" 
+    aria-label="Payslip submenu" 
+    role="menu" 
+    style={{ 
+      paddingLeft: "48px", 
+      backgroundColor: "#ffffff",  // ✅ pure white background
+    }}
+  >
+    <NavLink
+      to="/Payslip"
+      className={({ isActive, isPending }) =>
+        isPending ? "pending" : isActive ? "active" : ""
+      }
+      style={({ isActive }) => ({
+        display: "block",
+        textDecoration: "none",
+        color: isActive ? "#0077d4" : "#111827",
+        backgroundColor: "#ffffff",   // ✅ keep white always
+        padding: "10px 20px",
+        fontSize: "0.95rem",
+        transition: "all 0.3s ease",
+      })}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.color = "#0077d4";
+        e.currentTarget.style.backgroundColor = "#ffffff"; // ✅ stay white
+      }}
+      onMouseLeave={(e) => {
+        const isActive = e.currentTarget.classList.contains("active");
+        e.currentTarget.style.color = isActive ? "#0077d4" : "#111827";
+        e.currentTarget.style.backgroundColor = "#ffffff"; // ✅ stay white
+      }}
+      role="menuitem"
+    >
+    Payslip process
+    </NavLink>
 
-                  if (icon) icon.style.color = "black"; // Revert icon color
-                  if (textSpan) textSpan.style.color = "black"; // Revert text color
-                }}
+    <NavLink
+      to="/PayslipFreeze"
+      className={({ isActive, isPending }) =>
+        isPending ? "pending" : isActive ? "active" : ""
+      }
+      style={({ isActive }) => ({
+        display: "block",
+        textDecoration: "none",
+        color: isActive ? "#0077d4" : "#111827",
+        backgroundColor: "#ffffff",   // ✅ keep white always
+        padding: "10px 20px",
+        fontSize: "0.95rem",
+        transition: "all 0.3s ease",
+      })}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.color = "#0077d4";
+        e.currentTarget.style.backgroundColor = "#ffffff"; // ✅ stay white
+      }}
+      onMouseLeave={(e) => {
+        const isActive = e.currentTarget.classList.contains("active");
+        e.currentTarget.style.color = isActive ? "#0077d4" : "#111827";
+        e.currentTarget.style.backgroundColor = "#ffffff"; // ✅ stay white
+      }}
+      role="menuitem"
+    >
+      Payslip Freeze
+    </NavLink>
+      <NavLink
+      to="/PayslipFreeze"
+      className={({ isActive, isPending }) =>
+        isPending ? "pending" : isActive ? "active" : ""
+      }
+      style={({ isActive }) => ({
+        display: "block",
+        textDecoration: "none",
+        color: isActive ? "#0077d4" : "#111827",
+        backgroundColor: "#ffffff",   // ✅ keep white always
+        padding: "10px 20px",
+        fontSize: "0.95rem",
+        transition: "all 0.3s ease",
+      })}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.color = "#0077d4";
+        e.currentTarget.style.backgroundColor = "#ffffff"; // ✅ stay white
+      }}
+      onMouseLeave={(e) => {
+        const isActive = e.currentTarget.classList.contains("active");
+        e.currentTarget.style.color = isActive ? "#0077d4" : "#111827";
+        e.currentTarget.style.backgroundColor = "#ffffff"; // ✅ stay white
+      }}
+      role="menuitem"
+    >
+     Undo process payslip
+    </NavLink>
+  </div>
+)}
 
-              >
-                <PaidIcon
-                  style={{
-                    color: "black",
-                    marginRight: "20px",
-                  }}
-                />
-                <span style={{ color: "black", marginRight: "auto" }}>Reports </span>
-              </NavLink>
-            </ListItem>
+    </ListItem>
+
             {/* <ListItem disablePadding sx={{ display: "block" }}  onClick={() => navigate("/EmployeeReimbursement")}>
             <ListItemButton
               sx={{

@@ -339,33 +339,17 @@ const BranchMaster1 = () => {
             <Sidenav />
             <Grid item xs={12} sm={10} md={9} lg={8} xl={7} style={{ marginLeft: "auto", marginRight: "auto" }}>
               <Container maxWidth="md" sx={{ p: 2 }}>
-
-                <AppBar position="static" sx={{
-                  width: '100%',
-                  marginTop: "70px" ,
-                  paddingTop: { xs: "5px", sm: "10px" }, // Decrease padding for smaller height
-                  minHeight: "40px", // Set a smaller minimum height
-                  zIndex: 1200
-                }}>
-                  <Toolbar sx={{ justifyContent: 'left', height: '100%', padding: '0' }}> {/* Remove padding from Toolbar */}
-                    <Typography
-                      variant="h5" // Change to h6 for a smaller font size
-                      gutterBottom
-                      sx={{
-                        textAlign: 'left',
-                        fontWeight: 'bold',
-                        color: 'white',
-                        lineHeight: '40px', // Adjust line height to match the new height
-                        zIndex: 1201
-                      }}
-                    >
-                      ENTER BRANCH DETAILS
-                    </Typography>
-                  </Toolbar>
-                </AppBar>
-              
-
-                <Card sx={{ width: "848px", padding: "15px" }}>
+ <AppBar position="static" className="company-appbar">
+      <Toolbar className="company-toolbar">
+        <Typography variant="h5" className="company-title">
+          ENTER BRANCH DETAILS
+        </Typography>
+      </Toolbar>
+    </AppBar>
+                <Card sx={{ width: "848px", padding: "15px" ,borderBottomLeftRadius: "20px", 
+    borderBottomRightRadius: "20px",  
+    borderTopLeftRadius: 0,           
+    borderTopRightRadius: 0,   }}>
                   <div style={{ justifyContent: 'space-between', display: 'flex' }}>
                     <div>
                       {/* <Typography variant="h5" fontWeight={'425'} gutterBottom textAlign={'left'}>
@@ -648,7 +632,7 @@ const BranchMaster1 = () => {
                     {tabValue === 2 && (
 
                       <Grid container spacing={2} sx={{ paddingTop: 2 }}>
-                        <Grid item xs={4}>
+                        <Grid item xs={6}>
                           <TextField
                             fullWidth
 
@@ -671,7 +655,7 @@ const BranchMaster1 = () => {
                             }}
                           />
                         </Grid>
-                        <Grid item xs={4}>
+                        <Grid item xs={6}>
                           <TextField
                             fullWidth
 
@@ -694,7 +678,7 @@ const BranchMaster1 = () => {
                             }}
                           />
                         </Grid>
-                        <Grid item xs={4}>
+                        <Grid item xs={6}>
                           <TextField
                             fullWidth
 
@@ -717,7 +701,7 @@ const BranchMaster1 = () => {
                             }}
                           />
                         </Grid>
-                        <Grid item xs={4}>
+                        <Grid item xs={6}>
                           <TextField
                             fullWidth
 

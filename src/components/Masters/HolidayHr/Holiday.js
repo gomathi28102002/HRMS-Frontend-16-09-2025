@@ -195,19 +195,25 @@ const HolidaysPage = () => {
                 </TableCell>
               </TableRow>
             </TableHead>
-            <TableBody>
-              {filteredHolidays.map((holiday) => (
-                <TableRow key={holiday.date}>
-                  <TableCell sx={{ fontSize: 15 }}>
-                    {formatDate(holiday.date)}
-                  </TableCell>
-                  <TableCell sx={{ fontSize: 15 }}>{holiday.day}</TableCell>
-                  <TableCell sx={{ fontSize: 15 }}>
-                    {holiday.holidayName}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
+           <TableBody>
+  {filteredHolidays.map((holiday) => (
+    <TableRow 
+      key={holiday.date} 
+      sx={{ height: 33 }}   // 👈 row height
+    >
+      <TableCell sx={{ fontSize: 15, py: 0.5 }}>   {/* 👈 reduce padding */}
+        {formatDate(holiday.date)}
+      </TableCell>
+      <TableCell sx={{ fontSize: 15, py: 0.5 }}>
+        {holiday.day}
+      </TableCell>
+      <TableCell sx={{ fontSize: 15, py: 0.5 }}>
+        {holiday.holidayName}
+      </TableCell>
+    </TableRow>
+  ))}
+</TableBody>
+
           </Table>
         </TableContainer>
       </div>

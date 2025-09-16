@@ -451,29 +451,7 @@ export default function Sidenav() {
           >
             Grade
           </NavLink>
-             {/* <NavLink
-            to="/ShiftFormMaster1"
-            style={({ isActive }) => ({
-              textDecoration: "none",
-              color: isActive ? "#1976d2" : "#111827",
-              backgroundColor: isActive ? "#e3f2fd" : "transparent",
-              padding: "10px 20px",
-             
-              fontSize: "1rem",
-             
-             display: "block", // Ensure it takes the full width
-        marginTop: "-10px",
-              transition: "background-color 0.2s ease, color 0.2s ease",
-            })}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.color = "#0077d4";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.color = "black";
-            }}
-          >
-            Shift
-          </NavLink> */}
+         
              <NavLink
             to="/CategoryFormMaster1"
             style={({ isActive }) => ({

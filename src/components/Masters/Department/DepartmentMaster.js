@@ -263,17 +263,25 @@ const executeDelete = async (id) => {
         <Box sx={{ display: "flex" }}>
           <Sidenav />
           <Grid item xs={12} sm={10} md={8} style={{ margin: '0 auto', display: 'flex', justifyContent: 'center', flexDirection: 'column', alignItems: 'center' }}>
-            <div className={classes.appBarContainer}>
-              <AppBar position="static" sx={{ width: "100%", minHeight: "60px" }}>
-                <Toolbar sx={{ justifyContent: "left", height: "100%" }}>
-                  <Typography variant="h5" gutterBottom sx={{ textAlign: "left", fontWeight: "bold", color: "white", lineHeight: "60px" }}>
-                    DEPARTMENT
-                  </Typography>
-                </Toolbar>
-              </AppBar>
-            </div>
+           
+               <AppBar
+            position="static"
+            className="company-appbar"
+          >
+            <Toolbar className="company-toolbar">
+              <Typography
+                variant="h5"
+                className="company-title"
+                sx={{ flexGrow: 1 }}
+              >
+                DEPARTMENT
+              </Typography>
+            </Toolbar>
+          </AppBar>
+          
 
-            <Card className={classes.card} style={{ marginTop: "0px" }}>
+            <Card className={classes.card} style={{ marginTop: "0px" , borderRadius: "0 0 20px 20px",  // ✅ bottom-only radius
+    overflow: "hidden"   }}>
               <CssBaseline />
               <main className={classes.content}>
                 <Grid container alignItems="center" justifyContent="space-between">
@@ -322,7 +330,7 @@ const executeDelete = async (id) => {
                         </TableRow>
                       ) : filteredDepartments.length > 0 ? (
                         filteredDepartments.map((department, index) => (
-                          <TableRow key={department.id || index} style={{ backgroundColor: index % 2 === 0 ? '#cde3f2' : '#ffffff' }}>
+                          <TableRow key={department.id || index} style={{ backgroundColor: index % 2 === 0 ? '#cde3f2' : '#ffffff' , height: 30}}>
                             <TableCell>{index + 1}</TableCell>
                             <TableCell>{department.v_DepartmentName}</TableCell>
                             <TableCell>{department.status === 'A' ? 'Active' : 'Inactive'}</TableCell>

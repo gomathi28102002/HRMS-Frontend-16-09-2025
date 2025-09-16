@@ -364,7 +364,7 @@ const safeValue = (val) => {
                           ) : (
                             filteredEmployees.map((employee, index) => (
                               <TableRow key={index}
-                                style={{
+                                style={{  height: 33, 
                                   backgroundColor: index % 2 === 0 ? "#cde3f2" : "#ffffff",
                                   transition: "background-color 0.3s ease-in-out"
                                 }}>

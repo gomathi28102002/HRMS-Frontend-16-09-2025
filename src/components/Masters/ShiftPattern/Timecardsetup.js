@@ -509,7 +509,7 @@ const TimeCardSetup = () => {
                               borderColor: "black",
                             },
                             "&.Mui-error fieldset": {
-                              borderColor: "red",
+                              borderColor: "black",
                             },
                           },
                           "& .MuiInputLabel-root": {
@@ -551,7 +551,7 @@ const TimeCardSetup = () => {
                             borderColor: "black",
                           },
                           "&.Mui-error fieldset": {
-                            borderColor: "red",
+                            borderColor: "black",
                           },
                         },
                         "& .MuiInputLabel-root": {
@@ -586,7 +586,7 @@ const TimeCardSetup = () => {
                             borderColor: "black",
                           },
                           "&.Mui-error fieldset": {
-                            borderColor: "red",
+                            borderColor: "black",
                           },
                         },
                         "& .MuiInputLabel-root": {
@@ -732,7 +732,7 @@ const TimeCardSetup = () => {
                             borderColor: "black",
                           },
                           "&.Mui-error fieldset": {
-                            borderColor: "red",
+                            borderColor: "black",
                           },
                         },
                         "& .MuiInputLabel-root": {
@@ -773,7 +773,7 @@ const TimeCardSetup = () => {
                             borderColor: "black",
                           },
                           "&.Mui-error fieldset": {
-                            borderColor: "red",
+                            borderColor: "black",
                           },
                         },
                         "& .MuiInputLabel-root": {

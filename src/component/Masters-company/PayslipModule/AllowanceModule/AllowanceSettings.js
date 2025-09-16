@@ -493,7 +493,7 @@ const AllowanceSettings = () => {
 
     // 4. Handle results
     if (actualChanges === 0) {
-      toast.info("Data already exists.", {
+      toast.error("Data already exists.", {
         position: "top-center",
         autoClose: 2000
       });
@@ -503,7 +503,7 @@ const AllowanceSettings = () => {
     // Only save if there are actual changes
     if (queries.length > 0) {
       await postRequest(ServerConfig.url, SAVE, { "query": queries.join("\n") });
-      toast.success(`Data saved successfully!`, {
+      toast.info(`Data saved successfully!`, {
         position: "top-center",
         autoClose: 2000
       });
@@ -701,6 +701,8 @@ const AllowanceSettings = () => {
                       rowData={rowData}
                       columnDefs={columnDefs}
                       domLayout="autoHeight"
+                                    getRowHeight={() => 33}
+
                       getRowStyle={params => ({
                         backgroundColor: params.node.rowIndex % 2 === 0 ? '#cde3f2' : '#ffffff' // Light gray for even rows, white for odd rows
                       })}

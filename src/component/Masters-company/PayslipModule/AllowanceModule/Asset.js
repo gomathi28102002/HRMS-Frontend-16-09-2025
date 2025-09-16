@@ -313,6 +313,8 @@ const res = await fetch(`https://localhost:7266/api/AssignAssetToEmployee/with-e
             <AgGridReact
               rowData={rowData}
               columnDefs={columnDefs}
+                            getRowHeight={() => 33}
+
               defaultColDef={{ editable: true, sortable: true, filter: true, resizable: true }}
               pagination={true}
               components={{ datePickerEditor: DatePickerEditor }}

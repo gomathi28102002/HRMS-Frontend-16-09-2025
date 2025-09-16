@@ -195,32 +195,34 @@ function AllowanceMaster() {
     }
   };
 
-  const addRow = () => {
-    if (rowData.length > 0) {
-      const lastRow = rowData[rowData.length - 1];
-      const hasEmpty = selectedBranches.some(branchID => {
-        if (branchID === "all") {
-          return !lastRow.allowance_all || lastRow.allowance_all.trim() === "";
-        } else {
-          return !lastRow[`allowance_${branchID}`] || lastRow[`allowance_${branchID}`].trim() === "";
-        }
-      });
-      if (hasEmpty) {
-        toast.warning("Please fill in the current row before adding a new one.", {
-          position: "top-center",
-          autoClose: 1000,
-        });
-        return;
+const addRow = () => {
+  if (rowData.length > 0) {
+    const lastRow = rowData[rowData.length - 1];
+    const hasEmpty = selectedBranches.some(branchID => {
+      if (branchID === "all") {
+        return !lastRow.allowance_all || lastRow.allowance_all.trim() === "";
+      } else {
+        return !lastRow[`allowance_${branchID}`] || lastRow[`allowance_${branchID}`].trim() === "";
       }
+    });
+    if (hasEmpty) {
+      toast.dismiss(); // prevent duplicate warning toasts
+      toast.warning("Please fill in the current row before adding a new one.", {
+        position: "top-center",
+        autoClose: 1000,
+      });
+      return;
     }
-    const newRow = selectedBranches.includes("all")
-      ? { allowance_all: "" }
-      : selectedBranches.reduce((acc, branchID) => {
-          acc[`allowance_${branchID}`] = "";
-          return acc;
-        }, {});
-    setRowData(prev => [...prev, newRow]);
-  };
+  }
+
+  const newRow = selectedBranches.includes("all")
+    ? { allowance_all: "" }
+    : selectedBranches.reduce((acc, branchID) => {
+        acc[`allowance_${branchID}`] = "";
+        return acc;
+      }, {});
+  setRowData(prev => [...prev, newRow]);
+};
 
   const onCellValueChanged = useCallback((params) => {
     const allRowData = [];
@@ -461,6 +463,8 @@ function AllowanceMaster() {
                   <>
                     <AgGridReact
                       rowData={rowData}
+                                   getRowHeight={() => 33}
+
                       columnDefs={columnDefs}
                       onCellValueChanged={onCellValueChanged}
                       rowDragManaged={true}

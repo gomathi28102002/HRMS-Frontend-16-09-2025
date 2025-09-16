@@ -488,12 +488,12 @@ const CompanyMasterss1 = () => {
   }
 
   return (
-    <Grid container>
+    <Grid container  justifyContent="center" >
       <Grid item xs={12}>
         <div style={{ backgroundColor: "#f5f5f5" }}>
           <Navbar />
           <Box height={30} />
-          <Box sx={{ display: "flex" }}>
+          <Box sx={{ display: "flex",  flex: 1, justifyContent: "center"}}>
             <Sidenav />
             <Grid
               item
@@ -505,46 +505,29 @@ const CompanyMasterss1 = () => {
               style={{ marginLeft: "auto", marginRight: "auto" }}
             >
               <Container maxWidth="md" sx={{ p: 2 }}>
-                <AppBar
-                  position="static"
-                  sx={{
-                    width: "100%",
-                    marginTop: "100px",
-                    minHeight: "40px",
-                    zIndex: 1200,
-                  }}
-                >
-                  <Toolbar
-                    sx={{
-                      justifyContent: "left",
-                      height: "100%",
-                      padding: "0",
-                    }}
-                  >
-                    <Typography
-                      variant="h5"
-                      gutterBottom
-                      sx={{
-                        textAlign: "left",
-                        fontWeight: "bold",
-                        color: "white",
-                        lineHeight: "40px",
-                        zIndex: 1201,
-                      }}
-                    >
-                      COMPANY DETAILS
-                    </Typography>
-                  </Toolbar>
-                </AppBar>
-                <Card
-                  sx={{
-                    width: "100%",
-                    maxWidth: "100%",
-                    padding: "10px",
-                    boxShadow: "0px 4px 12px rgba(0, 0, 0, 0.05)",
-                    margin: "auto",
-                  }}
-                >
+    <AppBar position="static" className="company-appbar">
+      <Toolbar className="company-toolbar">
+        <Typography variant="h5" className="company-title">
+          COMPANY DETAILS
+        </Typography>
+      </Toolbar>
+    </AppBar>
+
+             <Card
+  sx={{
+    width: "100%",
+    maxWidth: "100%",
+    padding: "10px",
+    boxShadow: "0px 4px 12px rgba(0, 0, 0, 0.05)",
+    margin: "auto",
+    borderBottomLeftRadius: "20px", 
+    borderBottomRightRadius: "20px",  
+    borderTopLeftRadius: 0,           
+    borderTopRightRadius: 0,          
+  }}
+>
+
+
                   <Tabs
                     value={tabValue}
                     onChange={handleTabChange}
@@ -598,7 +581,7 @@ const CompanyMasterss1 = () => {
                   <form onSubmit={formik.handleSubmit}>
                     {tabValue === 0 && (
                       <Grid container spacing={2} sx={{ paddingTop: 2 }}>
-                        <Grid item xs={4}>
+                        <Grid item xs={6}>
                           <TextField
                             label={
                               <span>
@@ -630,7 +613,7 @@ const CompanyMasterss1 = () => {
                             InputLabelProps={{ shrink: true }}
                           />
                         </Grid>
-                        <Grid item xs={4}>
+                        <Grid item xs={6}>
                           <TextField
                             label={
                               <span>
@@ -662,7 +645,7 @@ const CompanyMasterss1 = () => {
                             InputLabelProps={{ shrink: true }}
                           />
                         </Grid>
-                        <Grid item xs={4}>
+                        <Grid item xs={6}>
                           <TextField
                             fullWidth
                             label={
@@ -695,7 +678,7 @@ const CompanyMasterss1 = () => {
                             InputLabelProps={{ shrink: true }}
                           />
                         </Grid>
-                        <Grid item xs={4}>
+                        <Grid item xs={6}>
                           <TextField
                             fullWidth
                             label={
@@ -925,7 +908,7 @@ const CompanyMasterss1 = () => {
                     )}
                     {tabValue === 2 && (
                       <Grid container spacing={2} sx={{ paddingTop: 2 }}>
-                        <Grid item xs={4}>
+                        <Grid item xs={6}>
                           <TextField
                             label={
                               <span>
@@ -957,7 +940,7 @@ const CompanyMasterss1 = () => {
                             InputLabelProps={{ shrink: true }}
                           />
                         </Grid>
-                        <Grid item xs={4}>
+                        <Grid item xs={6}>
                           <TextField
                             label={
                               <span>
@@ -988,7 +971,7 @@ const CompanyMasterss1 = () => {
                             InputLabelProps={{ shrink: true }}
                           />
                         </Grid>
-                        <Grid item xs={4}>
+                        <Grid item xs={6}>
                           <TextField
                             label={
                               <span>
@@ -1020,7 +1003,7 @@ const CompanyMasterss1 = () => {
                             InputLabelProps={{ shrink: true }}
                           />
                         </Grid>
-                        <Grid item xs={4}>
+                        <Grid item xs={6}>
                           <TextField
                             label="Alternate Email Address"
                             name="alternateEmailAddress"

@@ -171,46 +171,54 @@ const [hasShownGreeting, setHasShownGreeting] = useState(false);
             >
               {cardItems.map((item, index) => (
                 <Grid item xs={12} sm={6} md={4} key={index}>
-                  <Card
-                    sx={{
-                      height: "200px",
-                      borderRadius: "8px",
-                      backgroundColor: "white",
-                      display: "flex",
-                      flexDirection: "column",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      transition: "transform 0.4s ease-in-out",
-                      "&:hover": {
-                        transform: "scale(1.1) translateY(-10px)",
-                        "& .icon-button, & .text": {
-                          animation: `${bounce} 2s infinite`,
-                        },
-                      },
-                    }}
-                    onClick={item.onclick}
-                  >
-                    <Box
-                      sx={{
-                        display: "flex",
-                        flexDirection: "column",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        height: "100%",
-                        p: 2,
-                      }}
-                    >
-                      <IconButton
-                        className="icon-button"
-                        sx={{ mb: 2, color: "black" }}
-                      >
-                        {item.icon}
-                      </IconButton>
-                      <Typography className="text" variant="h6" sx={{ color: "black" }}>
-                        {item.text}
-                      </Typography>
-                    </Box>
-                  </Card>
+                 <Card
+  sx={{
+    width: "100%",
+    height: "160px",
+    borderRadius: "8px",
+    backgroundColor: "white",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    transition: "transform 0.4s ease-in-out, color 0.3s ease-in-out",
+
+    "&:hover": {
+      transform: "scale(1.1) translateY(-10px)",
+      "& .icon-button, & .text": {
+        color: "#1976d2", // 👈 hover color (blue), you can change
+        animation: `${bounce} 2s infinite`,
+      },
+    },
+  }}
+>
+  <Box
+    sx={{
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+      height: "100%",
+      p: 2,
+    }}
+  >
+    <IconButton
+      className="icon-button"
+      sx={{ mb: 2, color: "black", transition: "color 0.3s ease-in-out" }}
+      onClick={item.onclick}
+    >
+      {item.icon}
+    </IconButton>
+    <Typography
+      className="text"
+      variant="h6"
+      sx={{ color: "black", transition: "color 0.3s ease-in-out" }}
+    >
+      {item.text}
+    </Typography>
+  </Box>
+</Card>
+
                 </Grid>
               ))}
             </Grid>

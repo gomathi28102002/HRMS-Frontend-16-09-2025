@@ -323,6 +323,8 @@ const ESIsettings = () => {
               ) : (
                 <AgGridReact
                   columnDefs={columns}
+                                getRowHeight={() => 33}
+
                   rowData={rowData}
                   onCellValueChanged={handleCellValueChange}
                   getRowStyle={(params) => ({

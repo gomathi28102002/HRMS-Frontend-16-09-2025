@@ -816,7 +816,7 @@ const ReaderAttendance = () => {
             </Toolbar>
           </AppBar>
 
-          <Paper elevation={3} sx={{ marginTop: 2, padding: 2 }}>
+          <Paper elevation={3} sx={{ padding: 2 }}>
             <Stack direction="column" spacing={2} sx={{ mb: 3 }}>
               <Stack direction="row" spacing={2} alignItems="center">
                 <FormControl sx={{ minWidth: 150 }} size="small">

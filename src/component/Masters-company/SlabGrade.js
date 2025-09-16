@@ -1016,15 +1016,30 @@ return (
               )}
 
               {!showFirstGrid && retrievedRows.length > 0 && (
-                <div style={{ flex: 1, marginTop: '20px' }}>
-                  <StyledDataGrid rows={retrievedRows} autoHeight paginationModel={paginationModel} onPaginationModelChange={setPaginationModel} pageSizeOptions={[5, 10, 25]} />
-                  <div style={{ marginTop: '10px', display: 'flex', justifyContent: 'flex-end' }}>
-                    <Button variant="contained" color="primary" size="small">
-                      Save
-                    </Button>
-                  </div>
-                </div>
-              )}
+         
+<div style={{ flex: 1, marginTop: "20px" }}>
+  <StyledDataGrid
+    className="custom-row-height"
+    rows={retrievedRows}
+    autoHeight
+    paginationModel={paginationModel}
+    onPaginationModelChange={setPaginationModel}
+    pageSizeOptions={[5, 10, 25]}
+  />
+  <div
+    style={{
+      marginTop: "10px",
+      display: "flex",
+      justifyContent: "flex-end",
+    }}
+  >
+    <Button variant="contained" color="primary" size="small">
+      Save
+    </Button>
+  </div>
+</div>
+
+  )}         
             </div>
           </Grid>
         </Box>

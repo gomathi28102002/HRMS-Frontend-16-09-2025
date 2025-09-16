@@ -558,6 +558,8 @@ const handlesave = async () => {
                     rowDragMultiRow={true}
                     domLayout="autoHeight"
                     pagination={true}
+                                  getRowHeight={() => 33}
+
                     paginationPageSize={10}
                     paginationPageSizeSelector={[5, 10, 25]}
                     onGridReady={onGridReady}

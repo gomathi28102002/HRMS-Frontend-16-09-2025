@@ -383,6 +383,8 @@ const handleSave = async () => {
                 <AgGridReact
                   columnDefs={columns}
                   rowData={rowData}
+                                getRowHeight={() => 33}
+
                   domLayout="autoHeight"
                   onCellValueChanged={handleCellValueChange}
                   getRowStyle={params => ({

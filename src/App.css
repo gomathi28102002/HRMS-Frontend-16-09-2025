@@ -513,3 +513,69 @@ button:disabled {
   color: white !important;
   font-weight: 500;
 }
+.ag-grid-rounded .ag-root-wrapper {
+  border-bottom-left-radius: 10px; /* bottom left corner */
+  border-bottom-right-radius: 10px; /* bottom right corner */
+  overflow: hidden; /* ensures rows don’t overflow the rounded corners */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15); /* optional shadow */
+  border-top-left-radius: 0; /* make sure top left is square */
+  border-top-right-radius: 0; /* make sure top right is square */
+}
+.company-appbar {
+  width: 100%;
+  max-width: 900px;             /* consistent width cap */
+  margin: 70px auto 0;          /* center horizontally */
+  min-height: 60px;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  display: flex;
+  align-items: flex-start;
+}
+
+.company-toolbar {
+  display: flex;
+  justify-content: flex-start;  /* left align */
+  align-items: center;
+  height: 100%;
+  padding-left: 16px;
+}
+
+.company-title {
+  font-weight: bold;
+  color: white;
+}
+
+.ag-custom-grid {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+
+  border: 1px solid #ccc;       /* 👈 border line */
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+
+  overflow: hidden;             /* clip inner content */
+}
+
+/* apply radius + border on the ag-root-wrapper itself */
+.ag-theme-alpine .ag-root-wrapper {
+  border-radius: inherit;
+  border: 1px solid #ccc;   /* 👈 add border back */
+  overflow: hidden;
+}
+/* datagrid.css */
+.custom-row-height .MuiDataGrid-row {
+  max-height: 33px!important;
+  min-height: 33px !important;
+}
+.custom-row-height .MuiDataGrid-cell {
+  max-height: 33px !important;
+  min-height: 33px !important;
+  line-height: 33px important; /* vertically center text */
+}
+

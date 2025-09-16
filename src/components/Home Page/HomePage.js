@@ -39,11 +39,12 @@ export default function HomePage() {
 
   const cardItems = [
     { text: "Dashboard", icon: <DashboardIcon  sx={{ width: 50, height: 50 }}/>, onclick: () => navigate('/DBoards') },
+    { text: "Master", icon: <img src={holiday} width={50} height={50} />, onclick: () => navigate('/Masters1') },
     { text: "Settings", icon: <SettingsIcon sx={{ width: 50, height: 50 }}/>, onclick: () => navigate('/SlabTemplateEmp') },
     { text: "Reimbursement", icon: <CurrencyExchangeIcon sx={{ width: 50, height: 50 }}/>, onclick: () => navigate('/EmployeeReimbursement') },
     { text: "Attendance", icon: <TodayIcon sx={{ width: 50, height: 50 }}/>, onclick: () => navigate('/Attendance01') },
     { text: "Leave", icon: <AssignmentIcon sx={{ width: 50, height: 50 }}/>, onclick: () => navigate('/LeaveRequestHr') },
-    { text: "Holiday", icon: <img src={holiday} width={50} height={50} />, onclick: () => navigate('/HolidaysPage') },
+    
     { text: "Slabs", icon: <BookIcon sx={{ width: 50, height: 50 }}/>, onclick: () => navigate('/SlabTemplateEmp') },
     { text: "Employee", icon: <PeopleIcon sx={{ width: 50, height: 50 }}/>, onclick: () => navigate('/EmployeeHome') },
   ];
@@ -78,43 +79,54 @@ export default function HomePage() {
                     <Grid container spacing={3}   rowSpacing={4}>
                       {cardItems.map((item, index) => (
                         <Grid item xs={6} sm={4} md={3} key={index}>
-                          <Card
-                            sx={{
-                              width: "100%", // Set to full width of the grid item
-                              height: "160px", // Set a fixed height for all cards
-                              borderRadius: "8px",
-                              backgroundColor: "white",
-                              display: "flex", // Use flex to align items
-                              flexDirection: "column", // Stack children vertically
-                              alignItems: "center", // Center horizontally
-                              justifyContent: "center", // Center vertically
-                              transition: "transform 0.4s ease-in-out",
-                              "&:hover": {
-                                transform: "scale(1.1) translateY(-10px)",
-                                "& .icon-button, & .text": {
-                                  animation: `${bounce} 2s infinite`,
-                                },
-                              },
-                            }}
-                          >
-                            <Box
-                              sx={{
-                                display: "flex",
-                                flexDirection: "column",
-                                alignItems: "center",
-                                justifyContent: "center",
-                                height: "100%",
-                                p: 2,
-                              }}
-                            >
-                              <IconButton className="icon-button" sx={{ mb: 2, color: "black" }} onClick={item.onclick}>
-                                {item.icon}
-                              </IconButton>
-                              <Typography className="text" variant="h6" sx={{ color: "black" }}>
-                                {item.text}
-                              </Typography>
-                            </Box>
-                          </Card>
+                       <Card
+  sx={{
+    width: "100%",
+    height: "160px",
+    borderRadius: "8px",
+    backgroundColor: "white",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    transition: "transform 0.4s ease-in-out, color 0.3s ease-in-out",
+
+    "&:hover": {
+      transform: "scale(1.1) translateY(-10px)",
+      "& .icon-button, & .text": {
+        color: "#1976d2", // 👈 hover color (blue), you can change
+        animation: `${bounce} 2s infinite`,
+      },
+    },
+  }}
+>
+  <Box
+    sx={{
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+      height: "100%",
+      p: 2,
+    }}
+  >
+    <IconButton
+      className="icon-button"
+      sx={{ mb: 2, color: "black", transition: "color 0.3s ease-in-out" }}
+      onClick={item.onclick}
+    >
+      {item.icon}
+    </IconButton>
+    <Typography
+      className="text"
+      variant="h6"
+      sx={{ color: "black", transition: "color 0.3s ease-in-out" }}
+    >
+      {item.text}
+    </Typography>
+  </Box>
+</Card>
+
                         </Grid>
                       ))}
                     </Grid>

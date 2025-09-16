@@ -122,8 +122,10 @@ const validationSchema = Yup.object({
 });
 
 // Handle form submission with console log for debugging
+
 const handleSubmit = async (values, { resetForm }) => {
-  console.log('Submitting values:', values); // Debugging log
+  console.log("Submitting values:", values); // Debug log
+
   try {
     const response = await postRequest(ServerConfig.url, REPORTS, {
       query: `INSERT INTO [dbo].[paym_Loan] 
@@ -132,37 +134,47 @@ const handleSubmit = async (values, { resetForm }) => {
                 ('${values.pnCompanyId}', '${values.vLoanName}', '${values.vLoanCode}', '${values.status}', '${values.pnBranchId}')`,
     });
 
-    if (response.status === 200) {
-       toast.dismiss();
-      toast.info('Data saved successfully', {
-         position: "top-center", // Centers horizontally
-         style: { textAlign: "center" }, // Centers text
-         autoClose: 1000,
-       });
-      
-      // Create a new loan object to add to the state
+    console.log("Response:", response); // Debug API response
+
+    if (response?.status === 200) {
+      toast.success("Data saved successfully!", {
+        position: "top-center",
+        autoClose: 2000,
+      });
+
+      // Create new loan object
       const newLoan = {
         pn_Companyid: values.pnCompanyId,
         v_LoanName: values.vLoanName,
         v_LoanCode: values.vLoanCode,
         status: values.status,
         Pn_BranchID: values.pnBranchId,
-        CompanyName: company.find((c) => c.pn_CompanyID === values.pnCompanyId)?.CompanyName || 'Unknown Company',
-        BranchName: branch.find((b) => b.pn_BranchID === values.pnBranchId)?.BranchName || 'Unknown Branch',
-        id: `${values.pnCompanyId}-${values.vLoanCode}`, // Ensure uniqueness
+        CompanyName:
+          company.find((c) => c.pn_CompanyID === values.pnCompanyId)?.CompanyName ||
+          "Unknown Company",
+        BranchName:
+          branch.find((b) => b.pn_BranchID === values.pnBranchId)?.BranchName ||
+          "Unknown Branch",
+        id: `${values.pnCompanyId}-${values.vLoanCode}`, // Unique row ID
       };
 
-      // Update the loanData state with the new loan
+      // Update loanData state
       setLoanData((prevData) => [...prevData, newLoan]);
 
-      resetForm(); // Reset the form after successful submission
-      // navigate('/LoanList'); // Adjust navigation if needed
+      resetForm(); // Reset form
+      // navigate("/LoanList"); // Uncomment if navigation is needed
     } else {
-      alert('Failed to save data');
+      toast.error("Failed to save data. Please try again.", {
+        position: "top-center",
+        autoClose: 2000,
+      });
     }
   } catch (error) {
-    console.error('Error saving data:', error);
-    alert('Failed to save data');
+    console.error("Error saving data:", error);
+    toast.error("Something went wrong while saving!", {
+      position: "top-center",
+      autoClose: 2000,
+    });
   }
 };
 
@@ -476,6 +488,7 @@ const handleSubmit = async (values, { resetForm }) => {
 <DataGrid
   rows={loanData}
   columns={columns}
+  className="custom-row-height"
   getRowId={(row) => `${row.pn_Companyid}-${row.v_LoanCode}`}
   getRowClassName={(params) =>
     params.indexRelativeToCurrentPage % 2 === 0 ? 'even-row' : 'odd-row'

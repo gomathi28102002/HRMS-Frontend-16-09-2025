@@ -410,57 +410,114 @@ const handleSave = async () => {
     L: "Leave",
     WFH: "Work from home",
   };
-
-
-  const columnDefs = [
-    { headerName: "EMPLOYEE CODE", field: "emp_code", editable: false },
-    { headerName: "EMPLOYEE NAME", field: "emp_name", editable: false },
-    {
-      headerName: "SHIFT CODE",
-      field: "shift_code",
-      editable: true,
-      cellEditor: "agSelectCellEditor",
-      cellEditorParams: {
-        values: shiftOptions.map((shift) => shift.shift_code), // This will now only include shifts for the logged-in branch
-      },
+const columnDefs = [
+  { 
+    headerName: "EMPLOYEE CODE", 
+    field: "emp_code", 
+    editable: false,
+    valueFormatter: (params) => params.value || "-"
+  },
+  { 
+    headerName: "EMPLOYEE NAME", 
+    field: "emp_name", 
+    editable: false,
+    valueFormatter: (params) => params.value || "-"
+  },
+  {
+    headerName: "SHIFT CODE",
+    field: "shift_code",
+    editable: true,
+    cellEditor: "agSelectCellEditor",
+    cellEditorParams: {
+      values: shiftOptions.map((shift) => shift.shift_code),
     },
-    { headerName: "DATES", field: "dates", editable: true },
-    { headerName: "DAYS", field: "days", editable: true },
-    { headerName: "IN TIME", field: "intime", editable: true },
-    { headerName: "BREAK OUT", field: "break_out", editable: true },
-    { headerName: "BREAK IN", field: "break_in", editable: true },
-    { headerName: "OUT TIME", field: "outtime", editable: true },
-    { headerName: "EARLY OUT", field: "early_out", editable: true },
-    { headerName: "LATE IN", field: "Late_in", editable: true },
-    { headerName: "LATE OUT", field: "Late_out", editable: true },
-    { headerName: "OT HRS", field: "ot_hrs", editable: true },
-    {
-      headerName: "STATUS",
-      field: "status",
-      editable: true,
-      cellEditor: "agSelectCellEditor",
-      cellEditorParams: {
-        values: ["Present", "Absent", "Leave", "Work from home"], // Dropdown options
-      },
+    valueFormatter: (params) => params.value || "-"
+  },
+  { 
+    headerName: "DATES", 
+    field: "dates", 
+    editable: true,
+    valueFormatter: (params) => params.value || "-"
+  },
+  { 
+    headerName: "DAYS", 
+    field: "days", 
+    editable: true,
+    valueFormatter: (params) => params.value || "-"
+  },
+  { 
+    headerName: "IN TIME", 
+    field: "intime", 
+    editable: true,
+    valueFormatter: (params) => params.value || "-"
+  },
+  { 
+    headerName: "BREAK OUT", 
+    field: "break_out", 
+    editable: true,
+    valueFormatter: (params) => params.value || "-"
+  },
+  { 
+    headerName: "BREAK IN", 
+    field: "break_in", 
+    editable: true,
+    valueFormatter: (params) => params.value || "-"
+  },
+  { 
+    headerName: "OUT TIME", 
+    field: "outtime", 
+    editable: true,
+    valueFormatter: (params) => params.value || "-"
+  },
+  { 
+    headerName: "EARLY OUT", 
+    field: "early_out", 
+    editable: true,
+    valueFormatter: (params) => params.value || "-"
+  },
+  { 
+    headerName: "LATE IN", 
+    field: "Late_in", 
+    editable: true,
+    valueFormatter: (params) => params.value || "-"
+  },
+  { 
+    headerName: "LATE OUT", 
+    field: "Late_out", 
+    editable: true,
+    valueFormatter: (params) => params.value || "-"
+  },
+  { 
+    headerName: "OT HRS", 
+    field: "ot_hrs", 
+    editable: true,
+    valueFormatter: (params) => params.value || "-"
+  },
+  {
+    headerName: "STATUS",
+    field: "status",
+    editable: true,
+    cellEditor: "agSelectCellEditor",
+    cellEditorParams: {
+      values: ["Present", "Absent", "Leave", "Work from home"],
     },
-
-    {
-      headerName: "LEAVE CODE",
-      field: "leave_code",
-      editable: true,
-      cellEditor: "agSelectCellEditor",
-      cellEditorParams: {
-        values: leaveOptions.map((l) => l.pn_leaveCode),
-      },
-      valueFormatter: (params) => {
-        const leave = leaveOptions.find((l) => l.pn_leaveCode === params.value);
-        return leave ? `${leave.pn_leaveCode} ` : params.value;
-      },
+    valueFormatter: (params) => params.value || "-"
+  },
+  {
+    headerName: "LEAVE CODE",
+    field: "leave_code",
+    editable: true,
+    cellEditor: "agSelectCellEditor",
+    cellEditorParams: {
+      values: leaveOptions.map((l) => l.pn_leaveCode),
     },
-
-
-  ];
-
+    valueFormatter: (params) => {
+      if (!params.value) return "-";
+      const leave = leaveOptions.find((l) => l.pn_leaveCode === params.value);
+      return leave ? `${leave.pn_leaveCode}` : params.value;
+    },
+  },
+];
   const onGridReady = (params) => {
     params.api.sizeColumnsToFit();
     params.api.autoSizeAllColumns();
@@ -598,6 +655,7 @@ const handleSave = async () => {
             >
               <AgGridReact
                 rowData={attendanceData}
+                    getRowHeight={() => 33}
                 columnDefs={columnDefs}
                 onCellValueChanged={onCellValueChanged}
                 onGridReady={onGridReady}

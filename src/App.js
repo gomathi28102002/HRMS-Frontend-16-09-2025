@@ -256,8 +256,8 @@ import DesignationHome from "./components/Masters/Designation/Designationmaster"
 import SlideAnimationComponent from "./components/timecard";
 import HomePage1 from "./component/Home Page-comapny/HomePage1";
 import CompanyMasterss1 from "./component/Masters-company/CompanyMasters1";
+import DivisionMaster1 from "./component/Masters-company/Division";
 import CategoryFormMaster1 from "./component/Masters-company/CategoryMater1";
-import DivisionMaster1 from "./component/Masters-company/Division1";
 import DepartmentFormMaster1 from "./component/Masters-company/DepartmentMasters1";
 import DesignationMasterForm1 from "./component/Masters-company/DesignationMasters1";
 import GradeForm1 from "./component/Masters-company/Grade1";
@@ -340,6 +340,17 @@ import EmployeeBulkExcelSheetUpload from "./components/Masters/ShiftPattern/Exec
 import AssetGridForm from "./component/Masters-company/PayslipModule/AllowanceModule/Asset";
 import ReaderAttendance from "./components/Masters/reader/Reader attendance";
 import ReaderMaster from "./components/Masters/reader/Reader master";
+import Payslip from "./components/Masters/Reimbursment/payslip";
+import Masters from "./components/Masters/Masters";
+import Masters1 from "./components/Masters/Masters";
+import Divisions from "./Component1/Masters/divisions";
+import Departments from "./Component1/Masters/Departments";
+import Designations from "./Component1/Masters/Designations";
+import Grades from "./Component1/Masters/Grades";
+import Categorys from "./Component1/Masters/Categorys";
+import JobStatus from "./Component1/Masters/Jods status";
+import Levels from "./Component1/Masters/levels";
+import Leaves from "./Component1/Masters/LEAVES.JS";
 
 
 function App(props) {
@@ -360,164 +371,178 @@ function App(props) {
 
   return (
     <div className="App">
-    
-   
+
+
       <Routes>
         <Route path="/" element={<LoginOthers />} />
-          <Route path="/RegisterPage" element={<RegisterPage/>}/>
-<Route path="/Permission" element={<Permission/>}/>
-          {/*login Branch---------------------------------------------------------------------------------------------------*/}
-<Route path="/EmployeeBulkExcelSheetUpload" element={<EmployeeBulkExcelSheetUpload/>}/>
-          <Route path="/HomePage" element={<HomePage/>} /> 
-          <Route path="/Masters" element={<MastersTemplate />} />
-          <Route path="/CompanyForm01" element={<CompanyMasters/>}/>
-          <Route path="/PayBranchForm01" element={<PayBranchForm01/>}/>
-          <Route path="/PaymEmployeeMasters" element={<PaymEmployeeMasters/>}/>
-          <Route path="/Departmensmasters" element={<Departmensmasters/>}/>
-          <Route path="/DesignationMasters" element={<DesignationMasters/>}/>
-          <Route path="/ShiftMasters" element={<ShiftMasters/>}/>
-          <Route path="/Group" element={<GroupUi/>}/>
-          <Route path="/Group/addinfos" element={<AddInfos/>}/>
-          <Route path="/EmployeeShift" element={<GroupShift/>}/>
-          <Route path="/SlabTemplate" element={<SlabTemplate/>}/>
-          <Route path="/LeaveApply" element={<LeaveApplyRequestHigher/>}/>
-          <Route path="/LeaveRequestManager" element={<LeaveRequestManager/>}/>
-          <Route path="/LeaveRequestEmployee" element={<LeaveRequestEmployee/>}/>
-          <Route path="/Attendance" element={<AttendanceHome/>}/>
-          <Route path="/AssetsTable" element={<AssetsTable />}></Route>
-          <Route path="/EarnDeductTable" element={<EarnDeductTable />}></Route>
-          <Route path="/SlabTemplateEmp" element={<SlabTemplateEmp/>}/>
-          <Route
-            path="/PaymEmployeeForm"
-            element={<PaymEmployeeForm />}/>
-             <Route path="/PaymEmpTable" element={<PaymEmpTable />}></Route>
-             {/* <Route path="/payslipgenerator" element={<PayslipGenerator />}></Route> */}
-             {/* <Route path="/payslipgenerator/payslipmonthly" element={<Payslipmonthly />}></Route> */}
-             {/* <Route path="/payslipelegant" element={<Payslipelegant />}></Route> */}
-             <Route path="/classic" element={<PayslipNewFormat/>}></Route>
-             <Route path="/PtGrid" element={<PtGrid/>}></Route>
-             <Route path="/OverTime" element={<OverTime/>}></Route>
-             <Route path="/AttendanceBonusSetup" element={<AttendanceBonusSetup/>}></Route>
-             <Route path="/Empcalendar" element={<Empcalendar/>}></Route>
-             <Route path="/DBoards" element={<DBoards />} />
-             <Route path="/GraphCheckBox1" element={<GraphCheckBox1/>}> </Route>
-             <Route path="/EmployeeHome" element={<EmployeeHome/>}></Route>
-             <Route path="/PaymEmployeeForm0045" element={<PaymEmployeeForm0045/>}></Route>
-             <Route path="/PaymEmployeeFormm" element={<PaymEmployeeFormm/>}/>
-             <Route path="/HolidaysPage" element={<HolidaysPage/>}></Route>
-             <Route path="/HolidayForm1" element={<HolidayForm1/>}></Route>
-             <Route path="/Attendance01" element={<Attendance01/>}></Route>
-             <Route path="/LeaveRequestHr" element={<LeaveRequestHr/>}></Route>
-             <Route path="/EmployeeReimbursement" element={<EmployeeReimbursement/>}></Route>
-             <Route path="/EarnDeductMasters" element={<EarnDeductMastersss/>}/>
-             <Route path="/Employeeprofile0909" element={<Employeeprofile0909/>}/>
-             <Route path="/EarnDeductValueMaters" element={<EarnDeductValueMasters/>}/> 
-             <Route path="/Editprofile/:id" element={<Editprofile/>} />   
-             <Route path="/EditEmployee/:id"  element={<EditEmployee/>}/>
-             <Route path="/DesignationMaster" element={<DesignationMaster/>}/>
-             <Route path="/DepartmentMaster" element={<DepartmentMaster/>}/>
-             <Route path="/DepartmentHome" element={<DepartmentHome/>}/>
-             <Route path="/DesignationHome" element={<DesignationHome/>}/>
-             <Route path="/SlideAnimationComponent" element={<SlideAnimationComponent/>}></Route>
-             <Route path="/AllowanceMasterBranch" element={<AllowanceMasterBranch/>}/>
-             <Route path="/DeductionMasterBranch" element={<Deductionmasterbranch/>}/>
-             <Route path="/AnimatedGallery" element={<AnimatedGallery/>}/>
-             <Route path="/Payslipprocess" element={<Payslipprocess/>} />
+        <Route path="/RegisterPage" element={<RegisterPage />} />
+        <Route path="/Permission" element={<Permission />} />
+        {/*login Branch---------------------------------------------------------------------------------------------------*/}
+        <Route path="/EmployeeBulkExcelSheetUpload" element={<EmployeeBulkExcelSheetUpload />} />
+        <Route path="/HomePage" element={<HomePage />} />
+        <Route path="/Masters" element={<MastersTemplate />} />
+        <Route path="/CompanyForm01" element={<CompanyMasters />} />
+        <Route path="/PayBranchForm01" element={<PayBranchForm01 />} />
+        <Route path="/PaymEmployeeMasters" element={<PaymEmployeeMasters />} />
+        <Route path="/Departmensmasters" element={<Departmensmasters />} />
+        <Route path="/DesignationMasters" element={<DesignationMasters />} />
+        <Route path="/ShiftMasters" element={<ShiftMasters />} />
+        <Route path="/Group" element={<GroupUi />} />
+        <Route path="/Group/addinfos" element={<AddInfos />} />
+        <Route path="/EmployeeShift" element={<GroupShift />} />
+        <Route path="/SlabTemplate" element={<SlabTemplate />} />
+        <Route path="/LeaveApply" element={<LeaveApplyRequestHigher />} />
+        <Route path="/LeaveRequestManager" element={<LeaveRequestManager />} />
+        <Route path="/LeaveRequestEmployee" element={<LeaveRequestEmployee />} />
+        <Route path="/Attendance" element={<AttendanceHome />} />
+        <Route path="/AssetsTable" element={<AssetsTable />}></Route>
+        <Route path="/EarnDeductTable" element={<EarnDeductTable />}></Route>
+        <Route path="/SlabTemplateEmp" element={<SlabTemplateEmp />} />
+        <Route
+          path="/PaymEmployeeForm"
+          element={<PaymEmployeeForm />} />
+        <Route path="/PaymEmpTable" element={<PaymEmpTable />}></Route>
+        {/* <Route path="/payslipgenerator" element={<PayslipGenerator />}></Route> */}
+        {/* <Route path="/payslipgenerator/payslipmonthly" element={<Payslipmonthly />}></Route> */}
+        {/* <Route path="/payslipelegant" element={<Payslipelegant />}></Route> */}
+        <Route path="/classic" element={<PayslipNewFormat />}></Route>
+        <Route path="/PtGrid" element={<PtGrid />}></Route>
+        <Route path="/OverTime" element={<OverTime />}></Route>
+        <Route path="/AttendanceBonusSetup" element={<AttendanceBonusSetup />}></Route>
+        <Route path="/Empcalendar" element={<Empcalendar />}></Route>
+        <Route path="/DBoards" element={<DBoards />} />
+        <Route path="/GraphCheckBox1" element={<GraphCheckBox1 />}> </Route>
+        <Route path="/EmployeeHome" element={<EmployeeHome />}></Route>
+        <Route path="/PaymEmployeeForm0045" element={<PaymEmployeeForm0045 />}></Route>
+        <Route path="/PaymEmployeeFormm" element={<PaymEmployeeFormm />} />
+        <Route path="/HolidaysPage" element={<HolidaysPage />}></Route>
+        <Route path="/HolidayForm1" element={<HolidayForm1 />}></Route>
+        <Route path="/Attendance01" element={<Attendance01 />}></Route>
+        <Route path="/LeaveRequestHr" element={<LeaveRequestHr />}></Route>
+        <Route path="/EmployeeReimbursement" element={<EmployeeReimbursement />}></Route>
+        <Route path="/EarnDeductMasters" element={<EarnDeductMastersss />} />
+        <Route path="/Employeeprofile0909" element={<Employeeprofile0909 />} />
+        <Route path="/EarnDeductValueMaters" element={<EarnDeductValueMasters />} />
+        <Route path="/Editprofile/:id" element={<Editprofile />} />
+        <Route path="/EditEmployee/:id" element={<EditEmployee />} />
+        <Route path="/DesignationMaster" element={<DesignationMaster />} />
+        <Route path="/DepartmentMaster" element={<DepartmentMaster />} />
+        <Route path="/DepartmentHome" element={<DepartmentHome />} />
+        <Route path="/DesignationHome" element={<DesignationHome />} />
+        <Route path="/SlideAnimationComponent" element={<SlideAnimationComponent />}></Route>
+        <Route path="/AllowanceMasterBranch" element={<AllowanceMasterBranch />} />
+        <Route path="/DeductionMasterBranch" element={<Deductionmasterbranch />} />
+        <Route path="/AnimatedGallery" element={<AnimatedGallery />} />
+        <Route path="/Payslipprocess" element={<Payslipprocess />} />
 
-<Route path="/ShiftPattern" element={<ShiftPattern/>}/>
-<Route path="/ShiftDetails" element={<ShiftDetails/>}/>
-<Route path="/EmployeeShiftAllocation" element={<EmployeeShiftAllocation/>}/>
-<Route path="/TimeCardSetup" element={<TimeCardSetup/>}/>
-<Route path="/ManualAttendance" element={<ManualAttendance/>}/>
-<Route path="/ReaderAttendance" element={<ReaderAttendance/>}/>
-<Route path="/ReaderMaster" element={<ReaderMaster/>}/>
-
-
-
-
-{/*login company---------------------------------------------------------------------------------------------------*/}
-
-             <Route path="/HomePage1" element={<HomePage1/>}/>
-             <Route path="/CompanyMasterss1" element={<CompanyMasterss1/>}/>
-             <Route path="/BranchMaster1" element={<BranchMaster1/>}/>
-             <Route path="/BranchMasters2" element={<BranchMasters2/>}/>
-             <Route path="/CategoryFormMaster1" element={<CategoryFormMaster1/>}/>
-             <Route path="/DivisionMaster1" element={<DivisionMaster1/>}/>
-             <Route path="/DepartmentFormMaster1" element={<DepartmentFormMaster1/>}/>
-             <Route path="/DesignationMasterForm1" element={<DesignationMasterForm1/>}/>
-             <Route path="/GradeForm1" element={<GradeForm1/>}/>
-              {/* <Route path="/ShiftFormMaster1" element={<ShiftFormMaster1/>}/>  */}
-             <Route path="/JobStatusFormMaster1" element={<JobStatusFormMaster1/>}/>
-             <Route path="/LevelFormMaster1" element={<LevelFormMaster1/>}/>
-             <Route path="/PaymLeaveMaster1" element={<PaymLeaveMaster1/>}/>
-             <Route path="/GradeSlab" element={<Grade_Slab/>}/>
-             <Route path="/EarnDeductCompanyMasters" element={<EarnDeductCompanyMasters/>}/>
-             <Route path="/Editprofileh1/:employeeId" element={<Editprofileh1/>} />   
-             <Route path="/EditEmployeeh1/:employeeId"  element={<EditEmployeeh1/>}/>
-             <Route path="/EmployeeHomeH1" element={<EmployeeHomeH1/>}></Route>
-             <Route path="/PaymEmployeeFormmh1" element={<PaymEmployeeFormmh1/>}/>
-             <Route path="/Employeeprofile0909h1" element={<Employeeprofile0909h1/>}/>
-             <Route path="/PayslipReport" element={<PayslipReport/>}/>
-             <Route path="/report" element={<ReportPage/>}/>
-             <Route path="/Cutofdate" element={<Cutofdate/>}/>
-             <Route path="/SalaryPeriod" element={<SalaryPeriod/>}/>
-           <Route path="/PayRegister" element={<PayRegister/>}/>
-           <Route path="Confetti" element={<Confetti/>}/>
-           <Route path="PayslipDashboard" element={<PayslipDashboard/>}/>
-           <Route path="/LeaveSandwiching" element={<LeaveSandwiching/>}/>
-               <Route path="/LateProvision" element={<LateProvision/>}/>
-               <Route path="/Demo" element={<Demo/>}/>
-               
-               <Route path="/PFreport" element={<PFReport/>}/>
+        <Route path="/ShiftPattern" element={<ShiftPattern />} />
+        <Route path="/ShiftDetails" element={<ShiftDetails />} />
+        <Route path="/EmployeeShiftAllocation" element={<EmployeeShiftAllocation />} />
+        <Route path="/TimeCardSetup" element={<TimeCardSetup />} />
+        <Route path="/ManualAttendance" element={<ManualAttendance />} />
+        <Route path="/ReaderAttendance" element={<ReaderAttendance />} />
+        <Route path="/ReaderMaster" element={<ReaderMaster />} />
+        <Route path="/Payslip" element={<Payslip />} />
 
 
 
-          {/*login employee---------------------------------------------------------------------------------------------------*/}
-<Route path="/LoginForm" element={<LoginForm/>}/>
+        {/*login company---------------------------------------------------------------------------------------------------*/}
 
-<Route path="/HomePage2"  element={<HomePage2/>}/>
-<Route path="HolidaysempPage2" element={<HolidaysempPage2/>}/>
-<Route path="/LeaveapplyHr2" element={<LeaveapplyHr2/>}/>
-<Route path="/LeaveRequestTable2" element={<LeaveRequestTable2/>}/>
-<Route path="/LeaveBalances2" element={<LeaveBalances2/>}/>
-<Route path="/LeaveCalendar2" element={<LeaveCalendar2/>}/>
-<Route path="/ReimbursementForm2" element={<ReimbursementForm2/>}/>
-<Route path="/EmployeeDashBoard2" element={<EmployeeDashBoard2/>}/>
-<Route path="/BasicDateCalendar2" element={<BasicDateCalendar2/>}/>
-<Route path="/Consolidation" element={<Consolidation/>}/>
+        <Route path="/HomePage1" element={<HomePage1 />} />
+        <Route path="/CompanyMasterss1" element={<CompanyMasterss1 />} />
+        <Route path="/BranchMaster1" element={<BranchMaster1 />} />
+        <Route path="/BranchMasters2" element={<BranchMasters2 />} />
+        <Route path="/CategoryFormMaster1" element={<CategoryFormMaster1 />} />
+        <Route path="/DivisionMaster1" element={<DivisionMaster1 />} />
+        <Route path="/DepartmentFormMaster1" element={<DepartmentFormMaster1 />} />
+        <Route path="/DesignationMasterForm1" element={<DesignationMasterForm1 />} />
+        <Route path="/GradeForm1" element={<GradeForm1 />} />
+        {/* <Route path="/ShiftFormMaster1" element={<ShiftFormMaster1/>}/>  */}
+        <Route path="/JobStatusFormMaster1" element={<JobStatusFormMaster1 />} />
+        <Route path="/LevelFormMaster1" element={<LevelFormMaster1 />} />
+        <Route path="/PaymLeaveMaster1" element={<PaymLeaveMaster1 />} />
+        <Route path="/GradeSlab" element={<Grade_Slab />} />
+        <Route path="/EarnDeductCompanyMasters" element={<EarnDeductCompanyMasters />} />
+        <Route path="/Editprofileh1/:employeeId" element={<Editprofileh1 />} />
+        <Route path="/EditEmployeeh1/:employeeId" element={<EditEmployeeh1 />} />
+        <Route path="/EmployeeHomeH1" element={<EmployeeHomeH1 />}></Route>
+        <Route path="/PaymEmployeeFormmh1" element={<PaymEmployeeFormmh1 />} />
+        <Route path="/Employeeprofile0909h1" element={<Employeeprofile0909h1 />} />
+        <Route path="/PayslipReport" element={<PayslipReport />} />
+        <Route path="/report" element={<ReportPage />} />
+        <Route path="/Cutofdate" element={<Cutofdate />} />
+        <Route path="/SalaryPeriod" element={<SalaryPeriod />} />
+        <Route path="/PayRegister" element={<PayRegister />} />
+        <Route path="Confetti" element={<Confetti />} />
+        <Route path="PayslipDashboard" element={<PayslipDashboard />} />
+        <Route path="/LeaveSandwiching" element={<LeaveSandwiching />} />
+        <Route path="/LateProvision" element={<LateProvision />} />
+        <Route path="/Demo" element={<Demo />} />
 
-
-<Route path="/OldPayslip" element={<OldPayslip/>}/>
-<Route path="/OldPayslipGenerator" element={<OldPayslipGenerator/>}/>
-<Route path="/payslipelegant" element={<Payslipelegant/>}/>
-<Route path="/payslipgenerator" element={<PayslipGenerator/>}/>
-<Route path="/payslipgenerator/Payslipmonthly" element={<Payslipmonthly/>}/>
-<Route path="/classic" element={<PayslipNewFormat/>}/>
-<Route path="/PaySlipTemplate" element={<PaySlipTemplate/>}/>
-<Route path="/PaySlipFormTemplate" element={<PaySlipFormTemplate/>}/>
-<Route path="/PrintPayslip" element={<PrintPayslip/>}/>
-<Route path="/YesNoSwitch" element={<YesNoSwitch/>}/>
-<Route path="/LoanMaster" element={<LoanMaster/>}/>
-<Route path="/LoanEntry" element={<LoanEntry/>}/>
-<Route path="/CTCSlabTable" element={<CTCSlabTable/>}/>
-<Route path="/LoanApproval" element={<LoanApproval/>}/>
-<Route path="/PFvalues" element={<PFvalues/>}/>
-<Route path="/AllowanceMaster" element={<AllowanceMaster/>}/>
-<Route path="/AllowanceValues" element={<AllowanceValues/>}/>
-<Route path="/DeductionMaster" element={<DeductionMaster/>}/>
-<Route path="/AllowanceSettings" element={<AllowanceSettings/>}/>
-<Route path="/AllowanceValuesBranch" element={<AllowanceValuesBranch/>}/>
-<Route path="/AllowanceSettingsBranch" element={<AllowanceSettingsBranch/>}/>
-<Route path="/ESIsettings" element={<ESIsettings/>}/>
-<Route path="/AssetGridForm" element={<AssetGridForm/>}/>
+        <Route path="/PFreport" element={<PFReport />} />
 
 
 
+        {/*login employee---------------------------------------------------------------------------------------------------*/}
+        <Route path="/LoginForm" element={<LoginForm />} />
 
-       
-        
+        <Route path="/HomePage2" element={<HomePage2 />} />
+        <Route path="HolidaysempPage2" element={<HolidaysempPage2 />} />
+        <Route path="/LeaveapplyHr2" element={<LeaveapplyHr2 />} />
+        <Route path="/LeaveRequestTable2" element={<LeaveRequestTable2 />} />
+        <Route path="/LeaveBalances2" element={<LeaveBalances2 />} />
+        <Route path="/LeaveCalendar2" element={<LeaveCalendar2 />} />
+        <Route path="/ReimbursementForm2" element={<ReimbursementForm2 />} />
+        <Route path="/EmployeeDashBoard2" element={<EmployeeDashBoard2 />} />
+        <Route path="/BasicDateCalendar2" element={<BasicDateCalendar2 />} />
+        <Route path="/Consolidation" element={<Consolidation />} />
+
+
+        <Route path="/OldPayslip" element={<OldPayslip />} />
+        <Route path="/OldPayslipGenerator" element={<OldPayslipGenerator />} />
+        <Route path="/payslipelegant" element={<Payslipelegant />} />
+        <Route path="/payslipgenerator" element={<PayslipGenerator />} />
+        <Route path="/payslipgenerator/Payslipmonthly" element={<Payslipmonthly />} />
+        <Route path="/classic" element={<PayslipNewFormat />} />
+        <Route path="/PaySlipTemplate" element={<PaySlipTemplate />} />
+        <Route path="/PaySlipFormTemplate" element={<PaySlipFormTemplate />} />
+        <Route path="/PrintPayslip" element={<PrintPayslip />} />
+        <Route path="/YesNoSwitch" element={<YesNoSwitch />} />
+        <Route path="/LoanMaster" element={<LoanMaster />} />
+        <Route path="/LoanEntry" element={<LoanEntry />} />
+        <Route path="/CTCSlabTable" element={<CTCSlabTable />} />
+        <Route path="/LoanApproval" element={<LoanApproval />} />
+        <Route path="/PFvalues" element={<PFvalues />} />
+        <Route path="/AllowanceMaster" element={<AllowanceMaster />} />
+        <Route path="/AllowanceValues" element={<AllowanceValues />} />
+        <Route path="/DeductionMaster" element={<DeductionMaster />} />
+        <Route path="/AllowanceSettings" element={<AllowanceSettings />} />
+        <Route path="/AllowanceValuesBranch" element={<AllowanceValuesBranch />} />
+        <Route path="/AllowanceSettingsBranch" element={<AllowanceSettingsBranch />} />
+        <Route path="/ESIsettings" element={<ESIsettings />} />
+        <Route path="/AssetGridForm" element={<AssetGridForm />} />
+        <Route path="/Masters1" element={<Masters1 />} />
+        <Route path="/Divisions" element={<Divisions />} />
+        <Route path="/Departments" element={<Departments />} />
+        <Route path="/Designations" element={<Designations />} />
+        <Route path="/Grades" element={<Grades />} />
+        <Route path="/Categorys" element={<Categorys />} />
+        <Route path="/JobStatus" element={<JobStatus />} />
+        <Route path="/Levels" element={<Levels />} />
+        <Route path="/Leaves" element={<Leaves />} />
+
+
+
+
+
+
+
+
+
+
+
       </Routes>
-   
+
     </div>
   );
 }

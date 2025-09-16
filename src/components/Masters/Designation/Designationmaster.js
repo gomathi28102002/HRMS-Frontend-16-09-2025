@@ -340,11 +340,11 @@ const filteredDesignations = designations.filter((designation, index) => {
                   <Table className={classes.denseTable}>
                     <TableHead  style={{ backgroundColor: '#d8d8d8' }}>
                       <TableRow>
-                        <TableCell className={classes.tableHeader } style={{ padding: '16px 24px' }}>S.NO</TableCell>
-                        <TableCell className={classes.tableHeader} style={{ padding: '16px 24px' }}>NAME</TableCell>
-                        <TableCell className={classes.tableHeader} style={{ padding: '16px 24px' }}>AUTHORITY</TableCell>
-                        <TableCell className={classes.tableHeader} style={{ padding: '16px 24px' }}>STATUS</TableCell>
-                        <TableCell className={classes.tableHeader} style={{ padding: '16px 24px' }}>ACTIONS</TableCell>
+                        <TableCell className={classes.tableHeader } style={{ padding: "6px 12px" }}></TableCell>
+                        <TableCell className={classes.tableHeader} style={{ padding: "6px 12px" }}></TableCell>
+                        <TableCell className={classes.tableHeader} style={{ padding: "6px 12px" }}></TableCell>
+                        <TableCell className={classes.tableHeader} style={{ padding: "6px 12px" }}></TableCell>
+                        <TableCell className={classes.tableHeader} style={{ padding: "6px 12px" }}></TableCell>
                       </TableRow>
                     </TableHead>
                     <TableBody>
@@ -356,7 +356,12 @@ const filteredDesignations = designations.filter((designation, index) => {
                         </TableRow>
                       ) : filteredDesignations.length > 0 ? (
                         filteredDesignations.map((designation, index) => (
-                          <TableRow key={designation.id || index} style={{ backgroundColor: index % 2 === 0 ? '#cde3f2' : '#ffffff' }}>
+                     <TableRow 
+  key={designation.id || index} 
+  sx={{ height: 36 }}   // 👈 controls row height
+  style={{ backgroundColor: index % 2 === 0 ? '#cde3f2' : '#ffffff' }}
+>
+
                             <TableCell>{index + 1}</TableCell>
                             <TableCell>{designation.v_DesignationName}</TableCell>
                             <TableCell>{designation.Authority}</TableCell>
